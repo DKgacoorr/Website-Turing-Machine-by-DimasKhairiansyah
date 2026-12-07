@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050609">
+<title>TURING — Mesin, Logika, dan Kecerdasan</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800;900&display=swap');
+:root{--black:#050609;--ink:#101116;--white:#f4f4f2;--blue:#1762ff;--blue2:#0b49d9;--muted:#9a9da8;--line:rgba(255,255,255,.15);--paper:#f0f0ee}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:var(--white);font-family:Manrope,Arial,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.mono{font-family:"DM Mono",monospace}.wrap{width:min(1180px,calc(100% - 56px));margin:auto}.topbar{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:absolute;z-index:5;top:0;width:100%;padding:0 max(28px,calc((100vw - 1180px)/2));background:rgba(5,6,9,.6);backdrop-filter:blur(14px)}.logo{font-size:17px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--blue)}nav{display:flex;gap:30px;font-size:11px;color:#d0d1d5}nav a:hover{color:#5b8cff}.menu{border:0;background:var(--blue);color:white;width:38px;height:38px;border-radius:50%;font-size:18px}
+.hero{min-height:680px;padding:150px 0 70px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 43%,rgba(23,98,255,.22),transparent 34%),linear-gradient(120deg,#050609 48%,#080d1b)}.hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(54,111,255,.25);border-radius:50%;right:6%;top:80px;box-shadow:0 0 0 45px rgba(23,98,255,.025),0 0 0 100px rgba(23,98,255,.02)}.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;position:relative;z-index:1}.eyebrow{font:11px "DM Mono";letter-spacing:2px;color:#8baeff}.hero h1{font-size:clamp(76px,13vw,170px);line-height:.78;letter-spacing:-.105em;margin:30px 0 24px;font-weight:900}.hero h1 span{color:var(--blue)}.hero h2{font-size:clamp(23px,3vw,36px);line-height:1.05;max-width:410px;margin:0 0 18px;text-transform:uppercase;letter-spacing:-1.5px}.hero p{font-size:13px;color:#aeb1bc;max-width:340px;line-height:1.7}.pill{display:inline-flex;align-items:center;gap:24px;background:var(--blue);padding:14px 20px;border-radius:30px;font-size:10px;font-weight:800;letter-spacing:.5px;margin-top:20px;border:0;color:white;transition:.2s}.pill:hover{background:#4a83ff;transform:translateY(-2px)}.hero-art{height:400px;display:grid;place-items:center;position:relative}.orbit{width:min(390px,80vw);aspect-ratio:1;border-radius:48% 52% 45% 55%;border:1px solid rgba(83,137,255,.6);transform:rotate(-25deg);background:radial-gradient(ellipse at 35% 25%,#244b9c 0,#101d3d 25%,#05070c 68%);box-shadow:inset -25px -30px 55px #000,0 0 70px rgba(23,98,255,.25);position:relative}.orbit:before,.orbit:after{content:"";position:absolute;border:2px solid rgba(87,139,255,.7);border-radius:50%;inset:16% 8%;transform:rotate(38deg)}.orbit:after{inset:34% 12%;border-color:rgba(255,255,255,.2);transform:rotate(-30deg)}.orbit-label{position:absolute;font:12px "DM Mono";color:#8baeff;bottom:22%;right:15%;transform:rotate(25deg)}.side-note{position:absolute;right:0;bottom:20px;font:9px "DM Mono";color:#7d8290;writing-mode:vertical-rl;letter-spacing:2px}
+section{scroll-margin-top:70px}.paper{background:var(--paper);color:#090a0d;padding:74px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:36px}.index{font:11px "DM Mono";color:var(--blue);margin-bottom:12px}.section-head h2{font-size:clamp(38px,6vw,68px);line-height:.9;letter-spacing:-.07em;margin:0;text-transform:uppercase}.section-head p{max-width:340px;font-size:12px;line-height:1.7;color:#555963}.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.big-statement{font-size:clamp(26px,4vw,48px);line-height:1.08;font-weight:900;letter-spacing:-2px;text-transform:uppercase}.big-statement span{color:var(--blue)}.definition{font-size:14px;line-height:1.8;color:#454953;max-width:500px}.definition strong{color:#090a0d}.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:30px}.stat{border-top:2px solid #101116;padding-top:13px}.stat b{font-size:27px;letter-spacing:-1px}.stat small{display:block;font:10px "DM Mono";color:#6b707b;margin-top:4px}
+.dark{padding:76px 0;background:#08090d}.dark .section-head p{color:#9da1ac}.dark .section-head h2{color:white}.feature-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.feature-card{border:1px solid var(--line);padding:28px;background:linear-gradient(145deg,#11141c,#08090d);min-height:250px;position:relative;overflow:hidden}.feature-card.blue{background:var(--blue);border-color:var(--blue)}.feature-card h3{font-size:25px;line-height:1;margin:0 0 15px;letter-spacing:-1px}.feature-card p{font-size:12px;line-height:1.7;color:#b8bdc9;max-width:440px}.feature-card.blue p{color:#e0e9ff}.feature-card .number{font:11px "DM Mono";color:#88aaff;margin-bottom:30px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.step{padding:18px;border:1px solid var(--line);min-height:145px}.step b{font:11px "DM Mono";color:#7da4ff}.step h4{font-size:14px;margin:24px 0 8px}.step p{font-size:10px;line-height:1.6;color:#aeb2bd;margin:0}
+.simulator{background:#0d1018;border:1px solid rgba(90,135,255,.35);padding:25px;margin-top:24px}.sim-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.sim-top h3{font-size:20px;margin:0}.sim-controls{display:flex;gap:8px;flex-wrap:wrap}.control{border:1px solid #414958;background:transparent;color:white;padding:10px 14px;border-radius:3px;font-size:10px}.control.primary{background:var(--blue);border-color:var(--blue)}.tape{display:flex;gap:6px;overflow-x:auto;padding:25px 0 12px;min-height:96px}.cell{min-width:48px;height:52px;border:1px solid #414958;display:grid;place-items:center;font:17px "DM Mono";position:relative;color:#dce4ff}.cell.head{border:2px solid #3978ff;background:rgba(23,98,255,.22);color:white}.cell.head:after{content:"HEAD";position:absolute;top:-17px;font:8px "DM Mono";color:#83aaff}.sim-info{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#9ca4b5;font:10px "DM Mono";border-top:1px solid var(--line);padding-top:14px}.sim-explain{font-size:12px;line-height:1.7;color:#b7bdca;margin-top:15px}.sim-explain strong{color:white}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}.compare-card{padding:30px;background:#fff;border:1px solid #d8d9dc;min-height:280px;position:relative}.compare-card.dark-card{background:#080a10;color:white;border-color:#202431}.compare-card .tag{font:10px "DM Mono";color:var(--blue)}.compare-card h3{font-size:clamp(28px,4vw,43px);letter-spacing:-2px;margin:18px 0 12px;line-height:.95}.compare-card p{font-size:12px;line-height:1.7;color:#555963;max-width:430px}.compare-card.dark-card p{color:#b5bac6}.flow{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:25px}.flow span{font:10px "DM Mono";padding:8px 10px;border:1px solid #c8cbd2}.dark-card .flow span{border-color:#414958}.flow i{font-style:normal;color:var(--blue)}
+.callout{margin-top:18px;padding:18px 22px;background:#e4eaff;border-left:4px solid var(--blue);font-size:12px;line-height:1.7;color:#252b38}.quiz{background:#f0f0ee;color:#090a0d;padding:70px 0}.quizbox{background:white;border:1px solid #d8d9dc;padding:28px;max-width:760px}.quizbox h3{font-size:25px;margin:0 0 8px}.quizbox p{font-size:12px;color:#666b75;line-height:1.6}.answers{display:grid;gap:9px;margin:22px 0}.answer{border:1px solid #d7d9df;background:white;padding:14px;text-align:left;font-size:12px;color:#17191f}.answer:hover{border-color:var(--blue)}.answer.selected{border-color:var(--blue);background:#edf3ff}.feedback{font-size:12px;min-height:24px;font-weight:700}.video-section{padding:76px 0;background:#050609}.video-shell{border:1px solid rgba(76,126,255,.5);background:#0c101a;padding:12px;position:relative}.video-shell video{display:block;width:100%;max-height:600px;background:#000;aspect-ratio:16/9}.video-caption{display:flex;justify-content:space-between;gap:20px;padding:15px 5px 3px;color:#aeb4c2;font:10px "DM Mono";flex-wrap:wrap}.video-placeholder{display:none}
+.footer-cta{background:linear-gradient(110deg,#104de2,#1762ff 60%,#0635a8);padding:55px 0}.footer-cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:25px}.footer-cta h2{font-size:clamp(32px,5vw,58px);line-height:.9;letter-spacing:-3px;margin:0;text-transform:uppercase}.footer-cta p{font-size:11px;max-width:260px;line-height:1.7}.footer{padding:22px 0;color:#858b99;font:10px "DM Mono";display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer strong{color:white}
+@media(max-width:760px){.wrap{width:min(100% - 36px,600px)}.topbar{padding:0 18px}.topbar nav{display:none}.hero{padding-top:120px;min-height:auto}.hero-grid{grid-template-columns:1fr}.hero-art{height:280px;grid-row:1}.hero h1{font-size:100px;margin-top:15px}.hero:after{right:-20%;top:90px}.section-head{display:block}.section-head p{margin-top:18px}.intro-grid,.feature-grid,.compare{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.stat-row{gap:15px}.stat b{font-size:21px}.paper,.dark,.quiz,.video-section{padding:55px 0}.footer-cta .wrap{display:block}.footer-cta p{margin-top:22px}.feature-card{min-height:210px}}
+@media(max-width:420px){.steps{grid-template-columns:1fr}.hero h1{font-size:82px}.compare-card{padding:22px}.simulator{padding:15px}}
+
+/* EXPANSION: CFG, CFL & APPLICATIONS */
+.topic-kicker{font:10px "DM Mono";letter-spacing:1.5px;color:#83aaff;text-transform:uppercase}
+.cfg-hero{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.cfg-panel{background:#101521;border:1px solid rgba(112,151,255,.25);padding:28px;position:relative;overflow:hidden}
+.cfg-panel h3{font-size:clamp(24px,3vw,38px);letter-spacing:-1.5px;line-height:1;margin:15px 0}
+.cfg-panel p{font-size:12px;line-height:1.8;color:#b9c0ce}
+.grammar-code{background:#05080f;border:1px solid #29344b;padding:18px;font:13px/2 "DM Mono";color:#dce7ff;margin-top:18px}
+.grammar-code .nt{color:#80a7ff}.grammar-code .term{color:#8ce3c0}.grammar-code .arrow{color:#8b94a7}
+.hierarchy{display:grid;gap:8px;margin-top:24px}
+.hierarchy-row{display:grid;grid-template-columns:110px 1fr 1.2fr;gap:12px;align-items:center;padding:13px 15px;border:1px solid #303746;background:#0d111a;color:#e8ebf2;text-align:left;width:100%}
+.hierarchy-row:hover,.hierarchy-row.active{border-color:#5689ff;background:#142344}
+.hierarchy-row b{font:11px "DM Mono";color:#91b4ff}.hierarchy-row span{font-size:12px}.hierarchy-row small{font-size:10px;color:#9da7b9}
+.hierarchy-detail{margin-top:12px;padding:18px;background:#eaf0ff;color:#111a2c;font-size:12px;line-height:1.8;border-left:4px solid #1762ff;min-height:78px}
+.interactive-lab{background:#0d1018;border:1px solid rgba(90,135,255,.35);padding:24px;margin-top:22px}
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.lab-input{width:100%;background:#080b12;color:#fff;border:1px solid #414958;padding:13px;font:13px "DM Mono";outline:none}
+.lab-input:focus{border-color:#5689ff}
+.lab-output{background:#070a10;border:1px solid #293246;padding:16px;min-height:100px;color:#dce7ff;font:12px/1.9 "DM Mono";overflow-wrap:anywhere}
+.lab-btn{border:1px solid #4566a6;background:#1762ff;color:white;padding:11px 15px;font:10px "DM Mono";letter-spacing:.5px}
+.lab-btn.secondary{background:transparent;color:#dce7ff}
+.stack-visual{display:flex;gap:6px;align-items:end;min-height:78px;flex-wrap:wrap;padding:10px 0}
+.stack-chip{padding:12px 14px;border:1px solid #6190ff;background:#162b50;color:white;font:12px "DM Mono";border-radius:3px}
+.application-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.app-card{background:#fff;color:#101116;padding:24px;min-height:220px;border-top:3px solid #1762ff}
+.app-card .app-no{font:10px "DM Mono";color:#1762ff}
+.app-card h3{font-size:20px;line-height:1.05;letter-spacing:-.8px;margin:25px 0 10px}
+.app-card p{font-size:11px;line-height:1.8;color:#555b67}
+.app-card .example{display:inline-block;margin-top:10px;padding:7px 9px;background:#edf2ff;color:#1749b6;font:10px "DM Mono"}
+.usecase-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.usecase-tab{background:transparent;color:#dce5ff;border:1px solid #3d4b65;padding:10px 13px;font:10px "DM Mono"}
+.usecase-tab.active{background:#1762ff;border-color:#1762ff;color:#fff}
+.usecase-detail{padding:22px;border:1px solid #33415c;background:#0e1420;color:#e7ecf8;min-height:120px}
+.usecase-detail h3{font-size:22px;margin:0 0 10px}
+.usecase-detail p{font-size:12px;line-height:1.8;color:#b8c2d4;margin:0}
+.mini-quiz{background:#0e1420;border:1px solid #34415a;padding:22px;margin-top:22px}
+.mini-quiz h3{font-size:21px;margin:10px 0}
+.mini-quiz .answer{background:#121a29;color:#eaf0ff;border-color:#35445f}
+.mini-quiz .answer.selected{background:#1a2e54;border-color:#6b98ff}
+#cfgFeedback{font-size:12px;min-height:22px;color:#9ed4b5;margin-top:10px}
+@media(max-width:760px){.cfg-hero,.lab-grid{grid-template-columns:1fr}.application-grid{grid-template-columns:1fr 1fr}.hierarchy-row{grid-template-columns:90px 1fr}.hierarchy-row small{grid-column:2}}
+@media(max-width:480px){.application-grid{grid-template-columns:1fr}.cfg-panel,.interactive-lab{padding:18px}}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="#home">TWIN<span>®</span></a>
+  <nav><a href="#konsep">TURING</a><a href="#bahasa">DECIDABILITY</a><a href="#cfg">CFG & CFL</a><a href="#aplikasi">APLIKASI</a><a href="#turing-test">TURING TEST</a></nav>
+  <button class="menu" aria-label="Lompat ke kuis" onclick="document.querySelector('#quiz').scrollIntoView({behavior:'smooth'})">↗</button>
+</header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+ <div><div class="eyebrow">KOMPUTASI • LOGIKA • KECERDASAN</div><h1>TUR<span>ING</span></h1><h2>Mesin sederhana.<br>Ide tanpa batas.</h2><p>Kenali fondasi teori komputasi: bagaimana mesin membaca simbol, menjalankan aturan, dan menentukan apa yang bisa dihitung.</p><a class="pill" href="#konsep">MULAI EKSPLORASI <span>↘</span></a></div>
+ <div class="hero-art"><div class="orbit"><span class="orbit-label">TURING MACHINE / 1936</span></div><div class="side-note">THINK • COMPUTE • REPEAT</div></div>
+</div></section>
+
+<section class="paper" id="konsep"><div class="wrap">
+ <div class="section-head"><div><div class="index">( 01 ) — DEFINISI</div><h2>Apa itu<br>Turing Machine?</h2></div><p>Sebuah model matematika tentang komputasi yang membantu kita memahami kemampuan dan batas sebuah komputer.</p></div>
+ <div class="intro-grid"><div class="big-statement">Komputer adalah mesin yang mengikuti <span>aturan</span> secara sistematis.</div><div><p class="definition"><strong>Mesin Turing</strong> adalah model komputasi abstrak yang diperkenalkan oleh Alan Turing pada 1936. Model ini terdiri dari pita (tape) untuk menyimpan simbol, kepala baca/tulis (head), dan sekumpulan state serta aturan transisi. Mesin memproses input langkah demi langkah berdasarkan aturan tersebut.</p><div class="stat-row"><div class="stat"><b>01</b><small>PITA SIMBOL</small></div><div class="stat"><b>02</b><small>KEPALA BACA/TULIS</small></div><div class="stat"><b>03</b><small>ATURAN TRANSISI</small></div></div></div></div>
+</div></section>
+
+<section class="dark" id="cara-kerja"><div class="wrap">
+ <div class="section-head"><div><div class="index">( 02 ) — MEKANISME</div><h2>Bagaimana<br>cara kerjanya?</h2></div><p>Bayangkan sebuah pita panjang. Head membaca satu sel, lalu mesin memutuskan apa yang ditulis, ke mana head bergerak, dan state berikutnya.</p></div>
+ <div class="feature-grid"><article class="feature-card"><div class="number">01 / KOMPONEN UTAMA</div><h3>READ. WRITE. MOVE.</h3><p>Setiap langkah ditentukan oleh kombinasi state saat ini dan simbol yang sedang dibaca. Mesin tidak “menebak”; ia mengikuti fungsi transisi.</p></article><article class="feature-card blue"><div class="number">02 / NOTASI</div><h3>δ (q, a) → (p, b, R)</h3><p>Jika berada di state q dan membaca simbol a, mesin pindah ke state p, menulis b, lalu menggerakkan head ke kanan (R).</p></article></div>
+ <div class="steps">
+  <div class="step"><b>01 — INPUT</b><h4>Masukkan simbol</h4><p>Input ditulis pada pita, satu simbol di setiap sel.</p></div>
+  <div class="step"><b>02 — READ</b><h4>Baca sel aktif</h4><p>Head membaca simbol pada posisi saat ini.</p></div>
+  <div class="step"><b>03 — TRANSITION</b><h4>Ikuti aturan</h4><p>Mesin menulis simbol dan bergerak kiri/kanan.</p></div>
+  <div class="step"><b>04 — HALT</b><h4>Berhenti atau lanjut</h4><p>Mesin menerima, menolak, atau terus berjalan tanpa berhenti.</p></div>
+ </div>
+ <div class="simulator">
+  <div class="sim-top"><h3>COBA SIMULASIKAN <span style="color:#6e9aff">/ 01</span></h3><div class="sim-controls"><button class="control" id="stepBtn">LANGKAH →</button><button class="control primary" id="runBtn">JALANKAN</button><button class="control" id="resetBtn">RESET ↺</button></div></div>
+  <div class="tape" id="tape" aria-label="Pita mesin Turing"></div>
+  <div class="sim-info"><span id="stateLabel">STATE: q0 — scan</span><span id="readLabel">DIBACA: 1</span><span id="countLabel">LANGKAH: 0</span></div>
+  <p class="sim-explain" id="simExplain">Contoh: mesin penambah satu simbol unary. Untuk input <strong>111</strong>, mesin bergerak ke kanan melewati semua angka 1, lalu menulis 1 pada sel kosong pertama. Tekan “Langkah” untuk melihat prosesnya.</p>
+ </div>
+</div></section>
+
+<section class="paper" id="bahasa"><div class="wrap">
+ <div class="section-head"><div><div class="index">( 03 ) — BATAS KOMPUTASI</div><h2>Decidable vs<br>Recognizable</h2></div><p>Keduanya berkaitan dengan apakah sebuah bahasa dapat diproses oleh mesin Turing. Perbedaan kuncinya: apakah mesin selalu berhenti?</p></div>
+ <div class="compare">
+  <article class="compare-card"><div class="tag">A / DECIDABLE (RECURSIVE)</div><h3>SELALU<br>BERHENTI.</h3><p>Bahasa disebut decidable jika ada mesin Turing yang berhenti untuk <strong>setiap input</strong>. Input diterima jika termasuk bahasa dan ditolak jika tidak termasuk.</p><div class="flow"><span>INPUT</span><i>→</i><span>PROSES</span><i>→</i><span>ACCEPT</span><span>ATAU</span><span>REJECT</span></div></article>
+  <article class="compare-card dark-card"><div class="tag">B / RECOGNIZABLE (RE)</div><h3>BERHENTI<br>JIKA DITERIMA.</h3><p>Bahasa disebut recognizable jika ada mesin Turing yang menerima setiap input anggota bahasa. Untuk input yang bukan anggota, mesin boleh menolak <strong>atau berjalan selamanya</strong>.</p><div class="flow"><span>INPUT</span><i>→</i><span>PROSES</span><i>→</i><span>ACCEPT</span><span>/</span><span>LOOP</span></div></article>
+ </div>
+ <div class="callout"><strong>Ingat:</strong> Setiap bahasa decidable pasti recognizable, tetapi tidak setiap bahasa recognizable itu decidable. “Loop” berarti mesin tidak pernah mencapai kondisi berhenti.</div>
+</div></section>
+
+<section class="quiz" id="quiz"><div class="wrap">
+ <div class="section-head"><div><div class="index">( 04 ) — UJI PEMAHAMAN</div><h2>Sudah<br>paham?</h2></div><p>Pilih jawaban yang menurutmu paling tepat. Feedback akan muncul langsung setelah kamu memilih.</p></div>
+ <div class="quizbox"><div class="mono" style="font-size:10px;color:#1762ff">QUICK CHECK / 01</div><h3 id="question">Apa ciri utama mesin Turing yang memutuskan (decider)?</h3><p id="qdesc">Pilih satu jawaban.</p><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><button class="pill" id="nextBtn" style="margin-top:8px">PERTANYAAN BERIKUTNYA →</button></div>
+</div></section>
+
+<section class="dark" id="turing-test"><div class="wrap">
+ <div class="section-head"><div><div class="index">( 05 ) — KECERDASAN BUATAN</div><h2>The Turing<br>Test</h2></div><p>Konsep yang berbeda dari mesin Turing, tetapi sama-sama dinamai dari Alan Turing. Fokusnya bukan menghitung, melainkan perilaku cerdas.</p></div>
+ <div class="feature-grid"><article class="feature-card"><div class="number">IMITATION GAME / 1950</div><h3>Bisakah manusia membedakan?</h3><p>Turing Test adalah gagasan untuk mengevaluasi apakah respons sebuah mesin dapat terlihat seperti respons manusia dalam percakapan berbasis teks. Jika penilai tidak dapat membedakan secara konsisten, mesin dianggap berhasil dalam konteks pengujian tersebut.</p></article><article class="feature-card blue"><div class="number">BEDAKAN KEDUANYA</div><h3>MESIN ≠ TEST</h3><p>Mesin Turing adalah model matematis komputasi. Turing Test adalah eksperimen pemikiran tentang kecerdasan mesin dan perilaku percakapan.</p></article></div>
+ <div class="callout" style="background:#111a2e;color:#dce6ff;border-color:#3978ff"><strong style="color:white">Catatan penting:</strong> Lulus Turing Test tidak otomatis membuktikan bahwa mesin benar-benar memahami, memiliki kesadaran, atau berpikir seperti manusia.</div>
+</div></section>
+
+<section class="video-section"><div class="wrap">
+ <div class="section-head"><div><div class="index">( 06 ) — VIDEO PEMBELAJARAN</div><h2>Watch &<br>Understand.</h2></div><p>Video materi yang kamu kirim sudah disisipkan di bawah ini. Tekan play untuk menonton langsung dari halaman.</p></div>
+ <div class="video-shell"><video id="lessonVideo" controls preload="metadata" playsinline webkit-playsinline style="display:block;width:100%;height:auto;max-height:600px;background:#000"><source src="./assets/turing-test.mp4" type="video/mp4">Browser kamu tidak mendukung pemutar video HTML5. <a href="./assets/turing-test.mp4">Buka file video langsung</a>.</video><div class="video-caption"><span>USER VIDEO / TURING TEST</span><span>H.264 • 16:9 • 1440P</span></div></div>
+</div></section>
+
+<section class="dark" id="cfg">
+ <div class="wrap">
+  <div class="section-head">
+   <div><div class="index">( 07 ) — GRAMMAR & LANGUAGE</div><h2>Context-Free<br>Grammar</h2></div>
+   <p>Bagaimana aturan produksi membentuk bahasa? Kenali CFG, CFL, hubungan keduanya dengan Hierarki Chomsky, dan mesin yang mengenalinya.</p>
+  </div>
+  <div class="cfg-hero">
+   <article class="cfg-panel">
+    <div class="topic-kicker">WHAT / 01 — CONTEXT-FREE GRAMMAR</div>
+    <h3>Aturan untuk<br>membangun string.</h3>
+    <p><strong>Context-Free Grammar (CFG)</strong> adalah tata bahasa formal yang terdiri dari variabel/nonterminal, terminal, simbol awal, dan aturan produksi. Setiap aturan memiliki satu nonterminal di sisi kiri: A → γ. Disebut “context-free” karena A boleh diganti tanpa bergantung pada simbol di sekitarnya.</p>
+    <div class="grammar-code"><span class="nt">G</span> = (V, Σ, P, S)<br><span class="nt">S</span> <span class="arrow">→</span> <span class="term">a</span><span class="nt">S</span><span class="term">b</span> <span class="arrow">|</span> <span class="term">ε</span><br><span class="arrow">V:</span> {S} &nbsp; <span class="arrow">Σ:</span> {a,b}<br><span class="arrow">P:</span> S → aSb | ε</div>
+   </article>
+   <article class="cfg-panel">
+    <div class="topic-kicker">WHAT / 02 — CONTEXT-FREE LANGUAGE</div>
+    <h3>Himpunan string<br>yang dihasilkan.</h3>
+    <p><strong>Context-Free Language (CFL)</strong> adalah bahasa yang dapat dihasilkan oleh setidaknya satu CFG. Jadi CFG adalah perangkat/aturan pembangkitnya, sedangkan CFL adalah himpunan semua string yang berhasil dibangkitkan oleh grammar tersebut.</p>
+    <div class="grammar-code"><span class="arrow">L(G) =</span> { <span class="term">aⁿbⁿ</span> | n ≥ 0 }<br><span class="arrow">Contoh string:</span><br><span class="term">ε</span>, <span class="term">ab</span>, <span class="term">aabb</span>, <span class="term">aaabbb</span><br><span class="arrow">Bukan anggota:</span> <span style="color:#ff9a9a">aabbb</span></div>
+   </article>
+  </div>
+  <div style="margin-top:35px">
+   <div class="topic-kicker">WHAT — RELASI DENGAN KLASIFIKASI CHOMSKY</div>
+   <h3 style="font-size:25px;margin:12px 0">Empat tingkat grammar formal</h3>
+   <p style="font-size:12px;color:#aeb7c8;line-height:1.8;max-width:760px">Hierarki Chomsky mengelompokkan grammar berdasarkan batasan aturan produksinya. Pilih satu tipe untuk melihat bentuk grammar, kelas bahasa, dan model mesin yang ekuivalen.</p>
+   <div class="hierarchy" id="hierarchy">
+    <button class="hierarchy-row" data-type="0"><b>TYPE 0</b><span>Unrestricted</span><small>Recursively enumerable · Turing Machine</small></button>
+    <button class="hierarchy-row" data-type="1"><b>TYPE 1</b><span>Context-Sensitive</span><small>Context-sensitive language · Linear Bounded Automaton</small></button>
+    <button class="hierarchy-row active" data-type="2"><b>TYPE 2</b><span>Context-Free</span><small>Context-free language · Pushdown Automaton</small></button>
+    <button class="hierarchy-row" data-type="3"><b>TYPE 3</b><span>Regular</span><small>Regular language · Finite Automaton</small></button>
+   </div>
+   <div class="hierarchy-detail" id="hierarchyDetail"><strong>Type 2 — Context-Free Grammar.</strong> Produksi berbentuk A → γ, dengan tepat satu nonterminal pada sisi kiri. Bahasa yang dihasilkan dikenali oleh Pushdown Automaton (PDA) dengan bantuan stack.</div>
+   <div class="callout" style="background:#111a2e;color:#dce6ff;border-color:#3978ff"><strong style="color:white">Penting:</strong> Setiap bahasa regular adalah context-free; setiap context-free adalah context-sensitive; dan setiap context-sensitive adalah recursively enumerable. Arah sebaliknya tidak selalu benar.</div>
+  </div>
+  <div class="section-head" style="margin:52px 0 20px">
+   <div><div class="index">( 08 ) — WHY</div><h2>Kenapa CFG<br>itu penting?</h2></div>
+   <p>CFG memberi cara formal untuk mendeskripsikan struktur bertingkat dan bersarang yang sering muncul dalam bahasa pemrograman maupun bahasa manusia.</p>
+  </div>
+  <div class="feature-grid">
+   <article class="feature-card"><div class="number">01 / STRUCTURE</div><h3>Menangkap pola bersarang</h3><p>Pasangan tanda kurung, blok kode, ekspresi aritmetika, dan struktur rekursif dapat dijelaskan melalui aturan grammar.</p></article>
+   <article class="feature-card blue"><div class="number">02 / PRECISION</div><h3>Spesifikasi yang tidak ambigu</h3><p>Grammar membantu mendefinisikan sintaks secara eksplisit sehingga parser dan compiler dapat memeriksa susunan token secara sistematis.</p></article>
+  </div>
+  <div class="section-head" style="margin:52px 0 20px">
+   <div><div class="index">( 09 ) — HOW / LOGIC MACHINE</div><h2>Pushdown<br>Automaton</h2></div>
+   <p>Model mesin yang mengenali CFL. Selain membaca input, PDA memiliki stack untuk menyimpan informasi sementara tentang struktur yang sedang diproses.</p>
+  </div>
+  <div class="cfg-hero">
+   <article class="cfg-panel">
+    <div class="topic-kicker">WHAT — MESIN LOGIKA</div><h3>Finite Automaton<br>+ Stack.</h3>
+    <p><strong>Pushdown Automaton (PDA)</strong> adalah automaton dengan komponen utama: input, finite control (state), dan stack (tumpukan). Stack bekerja dengan prinsip LIFO: elemen terakhir yang masuk akan menjadi elemen pertama yang keluar.</p>
+    <div class="grammar-code">INPUT → [ FINITE CONTROL ] ↔ STACK<br><span class="term">a a a b b b</span> &nbsp; <span class="arrow">|</span> &nbsp; <span class="nt">Z₀, A, A, A</span></div>
+   </article>
+   <article class="cfg-panel">
+    <div class="topic-kicker">HOW — ALUR KERJA PDA</div><h3>Push, pop,<br>lalu accept.</h3>
+    <p>Untuk bahasa aⁿbⁿ, PDA dapat mendorong satu penanda ke stack setiap membaca a. Saat mulai membaca b, PDA mengeluarkan satu penanda untuk setiap b. Input diterima jika jumlahnya seimbang dan seluruh input diproses sesuai aturan.</p>
+    <div class="grammar-code">1. Baca <span class="term">a</span> → PUSH A<br>2. Baca <span class="term">b</span> → POP A<br>3. Input habis & stack cocok<br>4. <span style="color:#8ce3c0">ACCEPT</span> / selain itu REJECT</div>
+   </article>
+  </div>
+  <div class="interactive-lab">
+   <div class="sim-top"><h3>COBA PDA / aⁿbⁿ</h3><span class="topic-kicker">INTERACTIVE STACK SIMULATOR</span></div>
+   <p style="font-size:11px;color:#aeb7c8;line-height:1.7">Masukkan string yang ingin diuji. Contoh: <code>aabb</code>, <code>aaabbb</code>, atau <code>aabbb</code>. Mesin melakukan push saat membaca a dan pop saat membaca b.</p>
+   <div class="lab-grid">
+    <div><label class="topic-kicker" for="pdaInput">INPUT STRING</label><input class="lab-input" id="pdaInput" value="aabb" maxlength="18" autocomplete="off"><div style="display:flex;gap:8px;margin-top:12px"><button class="lab-btn" id="pdaRun">JALANKAN PDA →</button><button class="lab-btn secondary" id="pdaReset">RESET</button></div></div>
+    <div><div class="topic-kicker">STACK / PROSES</div><div class="lab-output" id="pdaOutput" aria-live="polite">Tekan JALANKAN PDA untuk melihat langkah-langkah.</div></div>
+   </div>
+   <div class="topic-kicker" style="margin-top:20px">VISUALISASI STACK (TOP DI KANAN)</div><div class="stack-visual" id="stackVisual"><span class="stack-chip">Z₀</span></div>
+  </div>
+  <div class="section-head" style="margin:52px 0 20px">
+   <div><div class="index">( 10 ) — EXAMPLES</div><h2>Grammar<br>in action.</h2></div>
+   <p>Beberapa pola bahasa yang dapat dijelaskan dengan CFG. Perhatikan bagaimana aturan rekursif membangun struktur yang lebih panjang.</p>
+  </div>
+  <div class="feature-grid">
+   <article class="feature-card"><div class="number">EXAMPLE A / BALANCED PARENTHESES</div><h3>Kurung seimbang</h3><p>Grammar sederhana: S → SS | (S) | ε. Contoh string: ε, (), (()), ()(). Struktur bersarang cocok dimodelkan dengan rekursi.</p><div class="grammar-code">S → SS | (S) | ε</div></article>
+   <article class="feature-card"><div class="number">EXAMPLE B / EQUAL COUNTS</div><h3>Jumlah a dan b sama</h3><p>Grammar: S → aSb | ε. Contoh: ab, aabb, aaabbb. String harus memiliki n simbol a diikuti n simbol b.</p><div class="grammar-code">S → aSb | ε</div></article>
+  </div>
+  <article class="feature-card" style="margin-top:14px"><div class="number">EXAMPLE C / ARITHMETIC EXPRESSIONS</div><h3>Ekspresi aritmetika</h3><p>Grammar dapat membedakan ekspresi, suku, dan faktor untuk menyatakan prioritas operator dan penggunaan tanda kurung. Contoh skema: Expr → Expr + Term | Term; Term → Term * Factor | Factor; Factor → (Expr) | number.</p><div class="grammar-code">Expr → Expr + Term | Term<br>Term → Term * Factor | Factor<br>Factor → (Expr) | number</div></article>
+  <div class="mini-quiz">
+   <div class="topic-kicker">QUICK CHECK / CFG & CFL</div><h3>Mesin apa yang secara klasik mengenali Context-Free Language?</h3>
+   <div class="answers" id="cfgAnswers">
+    <button class="answer" data-correct="false">Finite Automaton (FA)</button>
+    <button class="answer" data-correct="true">Pushdown Automaton (PDA)</button>
+    <button class="answer" data-correct="false">Turing Test</button>
+   </div><div id="cfgFeedback" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<section class="paper" id="aplikasi">
+ <div class="wrap">
+  <div class="section-head">
+   <div><div class="index">( 11 ) — FROM THEORY TO PRACTICE</div><h2>Formal Languages<br>in the real world.</h2></div>
+   <p>Teori bahasa formal dan automata bukan hanya konsep abstrak. Prinsipnya digunakan untuk merancang, membaca, memvalidasi, dan memproses pola informasi.</p>
+  </div>
+  <div class="application-grid">
+   <article class="app-card"><div class="app-no">01 / COMPILER</div><h3>Compiler & interpreter</h3><p>Lexer menggunakan pola regular untuk mengenali token; parser menggunakan grammar untuk memeriksa struktur sintaks program.</p><span class="example">source code → tokens → syntax tree</span></article>
+   <article class="app-card"><div class="app-no">02 / TEXT PROCESSING</div><h3>Search & text processing</h3><p>Regular expression dan finite automata membantu pencarian pola, validasi format, ekstraksi teks, dan pemrosesan log.</p><span class="example">regex · lexical matching</span></article>
+   <article class="app-card"><div class="app-no">03 / NLP</div><h3>Natural Language Processing</h3><p>Grammar formal dan parsing dapat merepresentasikan struktur kalimat, membantu analisis sintaks, dan menjadi fondasi beberapa pendekatan pemrosesan bahasa.</p><span class="example">sentence → parse tree</span></article>
+   <article class="app-card"><div class="app-no">04 / PROTOCOL</div><h3>Protokol & state machines</h3><p>Finite-state machine memodelkan tahapan komunikasi, autentikasi, transaksi, dan alur interaksi agar transisi yang sah dapat diperiksa.</p><span class="example">state → event → next state</span></article>
+   <article class="app-card"><div class="app-no">05 / DIGITAL SYSTEMS</div><h3>Rangkaian digital</h3><p>Automata digunakan untuk merancang kontrol berurutan seperti vending machine, lampu lalu lintas, controller, dan sistem embedded.</p><span class="example">input signals / output states</span></article>
+   <article class="app-card"><div class="app-no">06 / VERIFICATION</div><h3>Verifikasi & keamanan</h3><p>Model formal membantu memeriksa urutan perilaku sistem, mendeteksi transisi yang tidak diinginkan, dan menguji apakah pola input memenuhi aturan.</p><span class="example">model checking · validation</span></article>
+  </div>
+  <div class="section-head" style="margin:50px 0 12px">
+   <div><div class="index">( 12 ) — EXPLORE A USE CASE</div><h2>Pick a system.</h2></div>
+   <p>Pilih contoh untuk melihat bagaimana konsep automata muncul dalam alur sistem sehari-hari.</p>
+  </div>
+  <div class="usecase-tabs">
+   <button class="usecase-tab active" data-usecase="traffic">TRAFFIC LIGHT</button>
+   <button class="usecase-tab" data-usecase="login">LOGIN FLOW</button>
+   <button class="usecase-tab" data-usecase="compiler">COMPILER</button>
+  </div>
+  <div class="usecase-detail" id="usecaseDetail"><h3>Traffic light — finite-state machine</h3><p>Sistem memiliki state MERAH, HIJAU, dan KUNING. Timer atau sensor menjadi input yang memicu transisi sesuai aturan. FSM membantu memastikan urutan lampu konsisten dan tidak melompat ke state yang tidak diizinkan.</p></div>
+  <div class="callout"><strong>Benang merah:</strong> teori bahasa formal menjelaskan pola simbol yang sah; automata menyediakan model mesin untuk mengenali atau memproses pola tersebut. Pilihan model bergantung pada kompleksitas struktur yang ingin ditangani.</div>
+ </div>
+</section>
+
+<section class="footer-cta"><div class="wrap"><h2>THINK.<br>COMPUTE.<br>QUESTION.</h2><div><p>Memahami batas komputasi adalah langkah awal memahami ilmu komputer lebih dalam.</p><a class="pill" href="#home" style="background:#050609">KEMBALI KE ATAS ↑</a></div></div></section>
+</main>
+<footer class="wrap footer"><span><strong>TURING®</strong> — INTRO TO THEORY OF COMPUTATION</span><span>BUILT TO MAKE COMPLEX IDEAS FEEL CLEAR.</span></footer>
+<script>
+const tapeEl=document.getElementById('tape');
+let tape=['1','1','1','□','□','□','□'], head=0, state='q0', steps=0, halted=false, timer=null;
+function drawTape(){tapeEl.innerHTML='';tape.forEach((s,i)=>{const c=document.createElement('div');c.className='cell'+(i===head?' head':'');c.textContent=s;tapeEl.appendChild(c)});document.getElementById('stateLabel').textContent='STATE: '+state+(halted?' — HALT':' — scan');document.getElementById('readLabel').textContent='DIBACA: '+(tape[head]||'□');document.getElementById('countLabel').textContent='LANGKAH: '+steps;}
+function stopRun(){if(timer){clearInterval(timer);timer=null}document.getElementById('runBtn').textContent='JALANKAN'}
+function oneStep(){if(halted)return;const sym=tape[head]||'□';steps++;if(state==='q0'&&sym==='1'){head++;if(head>=tape.length)tape.push('□')}else if(state==='q0'&&sym==='□'){tape[head]='1';state='qf';halted=true;stopRun();document.getElementById('simExplain').innerHTML='<strong>Selesai!</strong> Mesin menemukan sel kosong, menulis 1, lalu berhenti pada state qf (accept). Hasil: 1111 — nilai unary bertambah satu.';}drawTape();}
+function resetSim(){stopRun();tape=['1','1','1','□','□','□','□'];head=0;state='q0';steps=0;halted=false;document.getElementById('simExplain').innerHTML='Contoh: mesin penambah satu simbol unary. Untuk input <strong>111</strong>, mesin bergerak ke kanan melewati semua angka 1, lalu menulis 1 pada sel kosong pertama. Tekan “Langkah” untuk melihat prosesnya.';drawTape()}
+document.getElementById('stepBtn').onclick=oneStep;document.getElementById('resetBtn').onclick=resetSim;document.getElementById('runBtn').onclick=()=>{if(halted){resetSim()}if(timer){stopRun();return}document.getElementById('runBtn').textContent='PAUSE';timer=setInterval(()=>{oneStep();if(halted)stopRun()},550)};drawTape();
+
+const questions=[
+ {q:'Apa ciri utama mesin Turing yang memutuskan (decider)?',d:'Pilih satu jawaban.',a:['Selalu berhenti untuk setiap input','Hanya berhenti jika input diterima','Tidak pernah menulis pada pita'],c:0,e:'Benar. Decider selalu berhenti: hasilnya accept atau reject untuk setiap input.'},
+ {q:'Jika input bukan anggota bahasa recognizable, apa yang mungkin terjadi?',d:'Ingat definisi recursively enumerable.',a:['Mesin pasti menerima','Mesin dapat menolak atau berjalan selamanya','Mesin harus berhenti dan menolak'],c:1,e:'Tepat. Untuk input non-anggota, recognizer boleh reject atau loop selamanya.'},
+ {q:'Apa fungsi head pada mesin Turing?',d:'Pikirkan operasi pada satu sel pita.',a:['Menyimpan seluruh program','Membaca/menulis simbol dan bergerak di pita','Menentukan apakah mesin punya kesadaran'],c:1,e:'Benar. Head membaca simbol, dapat menulis simbol baru, lalu bergerak ke kiri atau kanan.'},
+ {q:'Apa yang diuji melalui Turing Test?',d:'Ini bukan pengujian decidability.',a:['Apakah algoritma selalu berhenti','Apakah mesin punya pita tak terbatas','Apakah respons mesin sulit dibedakan dari manusia dalam percakapan'],c:2,e:'Betul. Turing Test menilai kemiripan perilaku percakapan mesin dengan manusia, bukan kemampuan komputasi formal.'}
+];
+let qi=0,answered=false;
+function renderQ(){answered=false;const q=questions[qi];document.getElementById('question').textContent=q.q;document.getElementById('qdesc').textContent='Pilih satu jawaban.';document.getElementById('feedback').textContent='';const box=document.getElementById('answers');box.innerHTML='';q.a.forEach((a,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+i)+'.  '+a;b.onclick=()=>{if(answered)return;answered=true;b.classList.add('selected');document.getElementById('feedback').textContent=(i===q.c?'✓ ':'✕ ')+q.e;document.getElementById('feedback').style.color=i===q.c?'#14733c':'#b43b36';};box.appendChild(b)});document.getElementById('nextBtn').textContent=qi===questions.length-1?'ULANGI KUIS ↻':'PERTANYAAN BERIKUTNYA →'}
+document.getElementById('nextBtn').onclick=()=>{qi=(qi+1)%questions.length;renderQ()};renderQ();
+
+// CFG / Chomsky hierarchy explainer
+const hierarchyInfo = {
+  0: '<strong>Type 0 — Unrestricted Grammar.</strong> Aturan produksi hampir tanpa pembatasan umum (sisi kiri memuat setidaknya satu nonterminal). Kelas bahasanya adalah recursively enumerable dan dikenali oleh Turing Machine.',
+  1: '<strong>Type 1 — Context-Sensitive Grammar.</strong> Produksi bersifat non-contracting (dengan pengecualian aturan awal tertentu untuk ε). Kelas bahasanya dikenali oleh Linear Bounded Automaton.',
+  2: '<strong>Type 2 — Context-Free Grammar.</strong> Produksi berbentuk A → γ, dengan tepat satu nonterminal pada sisi kiri. Bahasa yang dihasilkan dikenali oleh Pushdown Automaton (PDA) dengan bantuan stack.',
+  3: '<strong>Type 3 — Regular Grammar.</strong> Produksi linear kanan atau kiri dengan bentuk terbatas. Bahasa regular dikenali oleh Finite Automaton (DFA/NFA).'
+};
+document.querySelectorAll('.hierarchy-row').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.hierarchy-row').forEach(x => x.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('hierarchyDetail').innerHTML = hierarchyInfo[btn.dataset.type];
+}));
+
+// Pushdown automaton demonstration for a^n b^n, n >= 0.
+const pdaInput = document.getElementById('pdaInput');
+const pdaOutput = document.getElementById('pdaOutput');
+const stackVisual = document.getElementById('stackVisual');
+function runPDA() {
+  const s = pdaInput.value.trim();
+  const validAlphabet = /^[ab]*$/.test(s);
+  let stack = ['Z₀'], log = [];
+  if (!validAlphabet) {
+    pdaOutput.textContent = 'REJECT — alfabet hanya boleh berisi a dan b.';
+    stackVisual.innerHTML = '<span class="stack-chip">Z₀</span>';
+    return;
+  }
+  let phase = 'a', ok = true;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (ch === 'a') {
+      if (phase === 'b') { ok = false; log.push((i+1)+'. Baca a setelah b → REJECT (urutan tidak sesuai).'); break; }
+      stack.push('A');
+      log.push((i+1)+'. Baca a → PUSH A. Stack: '+stack.join(' '));
+    } else {
+      phase = 'b';
+      if (stack.length === 1) { ok = false; log.push((i+1)+'. Baca b tanpa A untuk di-pop → REJECT.'); break; }
+      stack.pop();
+      log.push((i+1)+'. Baca b → POP A. Stack: '+stack.join(' '));
+    }
+  }
+  if (ok) {
+    if (stack.length === 1) log.push('Input habis dan semua A sudah dipasangkan → ACCEPT.');
+    else { ok = false; log.push('Input habis tetapi masih ada A di stack → REJECT (jumlah a lebih banyak).'); }
+  }
+  pdaOutput.textContent = log.length ? log.join('\\n') : 'Input kosong ε → ACCEPT (n = 0).';
+  if (!s.length) ok = true;
+  stackVisual.innerHTML = '';
+  stack.forEach(x => { const el = document.createElement('span'); el.className='stack-chip'; el.textContent=x; stackVisual.appendChild(el); });
+  const result = document.createElement('div');
+  result.style.cssText = 'flex-basis:100%;font:11px "DM Mono";margin-top:8px;color:'+(ok?'#8ce3c0':'#ff9a9a');
+  result.textContent = ok ? 'FINAL: ACCEPT' : 'FINAL: REJECT';
+  stackVisual.appendChild(result);
+}
+document.getElementById('pdaRun').addEventListener('click', runPDA);
+document.getElementById('pdaReset').addEventListener('click', () => {
+  pdaInput.value='aabb'; pdaOutput.textContent='Tekan JALANKAN PDA untuk melihat langkah-langkah.';
+  stackVisual.innerHTML='<span class="stack-chip">Z₀</span>';
+});
+
+// CFG quiz
+document.querySelectorAll('#cfgAnswers .answer').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('#cfgAnswers .answer').forEach(x => x.classList.remove('selected'));
+  btn.classList.add('selected');
+  const correct = btn.dataset.correct === 'true';
+  const feedback = document.getElementById('cfgFeedback');
+  feedback.textContent = correct ? '✓ Tepat! PDA menggunakan stack untuk mengenali pola bersarang seperti aⁿbⁿ.' : 'Belum tepat. Petunjuk: mesin ini punya memori tambahan berupa stack.';
+  feedback.style.color = correct ? '#8ce3c0' : '#ffaaaa';
+}));
+
+const usecaseContent = {
+ traffic: ['Traffic light — finite-state machine','Sistem memiliki state MERAH, HIJAU, dan KUNING. Timer atau sensor menjadi input yang memicu transisi sesuai aturan. FSM membantu memastikan urutan lampu konsisten dan tidak melompat ke state yang tidak diizinkan.'],
+ login: ['Login flow — state & transition','Alur login dapat dimodelkan sebagai state: BELUM LOGIN, MENGISI KREDENSIAL, TERVERIFIKASI, atau TERKUNCI. Event seperti kredensial valid, gagal berulang, dan logout memicu transisi. Model ini membantu menguji semua jalur yang mungkin.'],
+ compiler: ['Compiler — grammar & parsing','Kode sumber dipecah menjadi token oleh lexical analyzer, lalu parser memeriksa apakah urutan token sesuai grammar bahasa. Hasil parsing dapat disusun menjadi syntax tree yang dipakai tahap kompilasi berikutnya.']
+};
+document.querySelectorAll('.usecase-tab').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.usecase-tab').forEach(x => x.classList.remove('active'));
+  btn.classList.add('active');
+  const [title, body] = usecaseContent[btn.dataset.usecase];
+  document.getElementById('usecaseDetail').innerHTML = '<h3>'+title+'</h3><p>'+body+'</p>';
+}));
+
+</script>
+</body></html>
